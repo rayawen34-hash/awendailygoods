@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<!-- 頁面設定。這裡載入共用樣式與互動程式。 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="阿蚊的生活百貨，探索廚房、清潔及收納用品，依預算整理採買清單。">
+  <title>首頁｜阿蚊的生活百貨</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <!-- 共用頁首。九頁使用相同的導覽順序，aria-current 標示目前頁面。 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span aria-hidden="true">蚊</span>阿蚊的生活百貨</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>選單<span class="cart-badge" data-cart-count aria-hidden="true" hidden></span></button>
+      <nav id="site-nav" aria-label="主導覽">
+        <a href="index.html" aria-current="page">首頁</a>
+        <a href="products.html">全部商品</a>
+        <a href="kitchen.html">廚房餐桌</a>
+        <a href="cleaning.html">清潔洗衣</a>
+        <a href="storage.html">收納整理</a>
+        <a href="guide.html">選物指南</a>
+        <a href="budget.html">預算配對</a>
+        <a href="cart.html">購物清單<span class="cart-badge" data-cart-count hidden></span></a>
+        <a href="about.html">關於阿蚊</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <!-- 首頁主視覺。data-intro 標記開場時依序出現的元素。 -->
+    <section class="hero">
+      <div data-intro>
+        <p class="eyebrow">生活選物・日用百貨</p>
+        <h1>把日子，<br>過得更<span>順手。</span>
+        </h1>
+        <p>從廚房餐桌到衣物清潔、居家收納，挑幾件每天都用得上的小物。</p>
+        <div class="actions"><a class="button primary" href="products.html">逛全部商品</a>
+        </div>
+      </div>
+      <!-- 換首頁照片時修改下方的 data-photo，例如 image/hero.jpg。缺圖時顯示 CSS 插畫。 -->
+      <div class="hero-art" data-intro role="img" aria-label="墨綠背景上的杯子、刷具與收納盒插畫">
+        <img class="site-photo" data-photo="image/hero-household.jpg" alt="" hidden>
+        <div class="hero-sun">
+        </div>
+        <div class="hero-block">
+        </div>
+        <div class="hero-cup">
+        </div>
+        <div class="hero-box">
+        </div>
+        <div class="hero-brush">
+        </div>
+        <div class="hero-table">
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <!-- 三個分類入口。各連結指向對應的獨立頁面。 -->
+      <h2>依空間逛逛</h2>
+      <div class="grid category-grid"><a href="kitchen.html"><small>廚房餐桌</small><strong>吃飯與下廚</strong><span>料理工具、餐具和杯具</span></a><a href="cleaning.html"><small>清潔洗衣</small><strong>每天的清潔小事</strong><span>刷具、擦拭用品和洗衣配件</span></a><a href="storage.html"><small>收納整理</small><strong>替小物找個家</strong><span>桌面、抽屜與衣櫃收納</span></a>
+      </div>
+    </section>
+    <section class="section">
+      <!-- 推薦商品由 script.js 的 renderProducts 產生。 -->
+      <h2>本週推薦</h2>
+      <div id="product-list" class="grid" data-category="featured">
+      </div>
+    </section>
+    <!-- 預算配對入口。連往可輸入金額和商品件數的工具頁。 -->
+    <section class="section callout">
+      <h2>手上有預算，想帶幾件回家？</h2><a class="button" href="budget.html">試試預算配對</a>
+    </section>
+    <noscript>
+    <p class="panel">請啟用 JavaScript 以瀏覽商品與使用採買工具。</p></noscript>
+  </main>
+  <!-- 共用頁尾。聯絡資料集中在 script.js 的 storeContact。 -->
+  <footer class="site-footer">
+    <strong>阿蚊的生活百貨</strong>
+    <address class="store-contact">
+      <div>聯絡電話 <span data-store-phone>0912345678</span></div>
+      <div>門市地址 <span data-store-address>台南市東區無此路123號</span></div>
+    </address>
+    <p>教學示意網站 · 商品與價格為示意資料</p>
+    <a href="about.html">關於品牌與資料</a>
+  </footer>
+  <p id="notice" class="notice" role="status"></p>
+</body>
+</html>

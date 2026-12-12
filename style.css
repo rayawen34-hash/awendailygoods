@@ -1,0 +1,209 @@
+/* 共用設計變數。在這裡調整品牌色、圓角、留白和通用動畫速度。 */
+:root {
+  --paper: #f8f3e7;
+  --white: #fffcf4;
+  --ink: #173f32;
+  --muted: #4f6256;
+  --accent: #a93520;
+  --orange: #e78852;
+  --line: #c8ccbb;
+  --mint: #e0e9da;
+  --radius: 1.35rem;
+  --space: clamp(1rem, 4vw, 3rem);
+  --motion: .45s;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, "Microsoft JhengHei", sans-serif; }
+h1, h2, h3, p { margin: 0 0 .8rem; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(2.7rem, 7vw, 5rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(1.55rem, 4vw, 2.35rem); }
+h3 { font-size: 1.2rem; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+button, .button, input, select { font: inherit; }
+button, .button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: .48rem .95rem; border: 1px solid currentColor; border-radius: 2rem; background: var(--white);
+  color: var(--ink); text-decoration: none; font-weight: 700; cursor: pointer;
+}
+button:hover, .button:hover { background: var(--mint); color: var(--ink); }
+button:disabled { opacity: .55; cursor: default; }
+.primary, button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.primary:hover, button[aria-pressed="true"]:hover { background: #2c5948; color: var(--white); }
+/* 鍵盤捷徑。取得焦點時顯示跳到主要內容的連結。 */
+.skip-link { position: absolute; top: -8rem; left: .75rem; background: var(--white); padding: .6rem; z-index: 5; }
+/* 鍵盤捷徑。取得焦點時顯示跳到主要內容的連結。 */
+.skip-link:focus { top: .75rem; }
+/* 共用頁首、導覽與清單件數標記。 */
+.site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+.header-inner, main { width: min(100%, 83rem); padding-inline: var(--space); margin-inline: auto; }
+.header-inner { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; min-height: 4.3rem; padding-block: .55rem; }
+.brand { display: flex; align-items: center; gap: .55rem; margin-right: auto; font-weight: 850; text-decoration: none; }
+.brand span { display: grid; place-items: center; width: 2rem; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--white); }
+nav { display: flex; flex-wrap: wrap; gap: .2rem; width: 100%; }
+nav a { display: inline-flex; align-items: center; gap: .35rem; padding: .47rem .55rem; border-radius: .6rem; font-size: .875rem; font-weight: 700; text-decoration: none; }
+@media (max-width: 63.999rem) {
+  .site-header { position: sticky; top: 0; z-index: 3; }
+  #budget-status { scroll-margin-block-start: 5rem; }
+  nav a { min-height: 44px; }
+}
+nav a[aria-current="page"] { background: var(--mint); }
+.cart-badge { background: var(--ink); color: white; border-radius: 2rem; padding: 0 .35rem; font-size: .8rem; }
+.menu-toggle { gap: .35rem; }
+main { min-height: 65vh; padding-bottom: 4rem; }
+/* 首頁主視覺。此處設定圖文版面、完整顯示照片及缺圖插畫。 */
+.hero { display: grid; align-items: center; gap: var(--space); padding-block: clamp(2rem, 6vw, 5.5rem) 1rem; }
+.hero h1 span { color: var(--accent); }
+.hero p, .page-title p { max-width: 42ch; }
+.eyebrow { color: var(--accent); font-size: .9rem; font-weight: 800; letter-spacing: .09em; }
+.hero-art { min-width: 0; aspect-ratio: 1.22; overflow: hidden; background: #234e3f; border-radius: var(--radius); position: relative; isolation: isolate; }
+.hero-art div { position: absolute; }
+.site-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+.hero-art > .site-photo { object-fit: cover; object-position: center 58%; }
+.hero-art.has-photo > div, .product-art.has-photo > span, .product-art.has-photo::before { visibility: hidden; }
+.hero-sun { width: 61%; aspect-ratio: 1; border-radius: 50%; background: #f0bd73; left: 20%; top: 5%; }
+.hero-table { bottom: 0; width: 100%; height: 16%; background: #cf7549; z-index: -1; }
+.hero-block { width: 26%; height: 25%; border-radius: 48% 48% 8% 8%; background: #e99768; left: 60%; bottom: 25%; transform: rotate(12deg); }
+.hero-cup { width: 25%; height: 33%; border-radius: 8% 8% 35% 35%; background: #fff1ce; left: 23%; bottom: 21%; box-shadow: inset -.95rem -.65rem #dfc69d; transform: rotate(-8deg); }
+.hero-cup::after { content: ""; position: absolute; left: 89%; top: 17%; width: 40%; height: 51%; border: .65rem solid #fff1ce; border-radius: 45%; }
+.hero-box { width: 38%; height: 23%; border-radius: 10%; background: #8dae89; left: 51%; bottom: 13%; box-shadow: inset 0 .9rem #bdd0a4, inset 0 -.6rem #607f68; }
+.hero-brush { width: 32%; height: 5%; border-radius: 2rem; background: #9f512f; left: 17%; bottom: 12%; transform: rotate(-15deg); }
+.hero-brush::before { content: ""; display: block; width: 44%; height: 210%; margin-top: -4%; background: repeating-linear-gradient(90deg,#ead1a3 0 5px,#d2ae76 5px 8px); border-radius: .4rem; }
+/* 首頁主圖動態。照片載入後輕微放大至原位，備援插畫的小物短暫浮動。 */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art .site-photo:not([hidden]) { animation: hero-photo-settle 1.8s ease-out both; }
+  .hero-art .hero-cup, .hero-art .hero-box { animation: hero-object-float 1.4s ease-in-out both; }
+  .hero-art .hero-box { animation-delay: .18s; }
+}
+@keyframes hero-photo-settle {
+  from { transform: scale(.965); }
+  to { transform: scale(1); }
+}
+@keyframes hero-object-float {
+  0%, 100% { transform: var(--hero-rest-transform, none); }
+  45% { transform: translateY(-.45rem) var(--hero-rest-transform, translateY(0)); }
+}
+
+/* 游標位移與載入動畫使用不同的變形屬性，因此可以同時播放。 */
+.hero-cup { --hero-rest-transform: rotate(-8deg); }
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-art .site-photo {
+    /* 四周各留 4%，讓整張照片移動時仍可完整顯示。 */
+    inset: 4%;
+    width: 92%;
+    height: 92%;
+    transition: translate .24s ease-out, scale .24s ease-out;
+  }
+  .hero-art.is-tracking-pointer .site-photo {
+    scale: 1.03;
+    translate: calc(var(--hero-pointer-x) * 1.8%) calc(var(--hero-pointer-y) * 1.8%);
+  }
+  .hero-art :is(.hero-sun, .hero-block, .hero-cup, .hero-box, .hero-brush) {
+    translate: calc(var(--hero-pointer-x, 0) * var(--hero-travel)) calc(var(--hero-pointer-y, 0) * var(--hero-travel));
+    transition: translate .24s ease-out;
+  }
+  .hero-sun { --hero-travel: 3px; }
+  .hero-block { --hero-travel: 5px; }
+  .hero-box { --hero-travel: 8px; }
+  .hero-cup, .hero-brush { --hero-travel: 12px; }
+}
+/* 各頁共用區塊、標題、容器與卡片格線。 */
+.section { margin-top: 2.6rem; }
+.page-title { padding-top: clamp(2rem, 6vw, 4.5rem); padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+.actions, .toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.grid, .tool-grid { display: grid; gap: 1rem; }
+.category-grid a, .panel, .product, .tips article { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.category-grid a { display: grid; gap: .2rem; padding: 1.1rem; text-decoration: none; --category-hover: #f2e6cb; }
+.category-grid a:nth-child(2) { background: #f4dac6; --category-hover: #efc7ab; }
+.category-grid a:nth-child(3) { background: var(--mint); --category-hover: #cedfc5; }
+.category-grid a:focus-visible { background: var(--category-hover); border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .category-grid a:hover { background: var(--category-hover); border-color: var(--ink); color: var(--ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .category-grid a { transition: background-color .22s ease-out, border-color .22s ease-out; }
+}
+.category-grid strong { font-size: 1.27rem; }
+.category-grid small, .product small { font-size: .875rem; color: var(--muted); }
+.panel, .tips article { padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
+.tips article + article { margin-top: 1rem; }
+.product { overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+/* 商品卡片懸停效果。滑鼠移上時略微放大，減少動態時停用。 */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .product { transition: transform var(--motion) ease-out, box-shadow var(--motion) ease-out; }
+  .product:hover { position: relative; z-index: 1; transform: scale(1.025); box-shadow: 0 .6rem 1.4rem #173f3226; }
+}
+.product-info { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 1rem; }
+.product-info h3 { margin-block: .25rem; }
+.product-info strong { color: var(--accent); margin-bottom: .8rem; }
+.product-info .actions { margin-top: auto; }
+/* 商品圖片區。各品項的 CSS 圖案作為載不到照片時的備援。 */
+.product-art { display: grid; place-items: center; position: relative; isolation: isolate; min-height: 9rem; aspect-ratio: 1.75; overflow: hidden; background: #e9dec6; }
+.product-art::before { content: ""; width: 48%; height: 17%; position: absolute; bottom: 19%; background: #173f3220; border-radius: 50%; z-index: -1; }
+.product-art span { display: block; position: relative; width: 38%; height: 46%; background: #c1824d; border-radius: 24%; box-shadow: inset 0 -.55rem #18352930; }
+.product-art.cup span { width: 27%; background: #fff4d2; border-radius: 8% 8% 36% 36%; }
+.product-art.cup span::after { content: ""; position: absolute; top: 14%; left: 90%; width: 48%; height: 54%; border: .42rem solid #fff4d2; border-radius: 45%; }
+.product-art.board span { transform: rotate(-14deg); background: repeating-linear-gradient(#ca925c 0 10px,#dba572 10px 20px); }
+.product-art.board span::after { content: ""; position: absolute; top: 14%; right: 10%; width: .7rem; aspect-ratio: 1; border-radius: 50%; background: #e9dec6; }
+.product-art.plate span { background: #eaa176; width: 43%; height: 52%; border-radius: 50%; border: .65rem solid #f7c5a6; }
+.product-art.brush, .product-art.cloth, .product-art.laundry { background: #f4d7c2; }
+.product-art.brush span { height: 18%; width: 50%; border-radius: 2rem; transform: rotate(-18deg); background: #a76742; }
+.product-art.brush span::before { content: ""; position: absolute; top: 75%; left: 4%; width: 45%; height: 90%; background: repeating-linear-gradient(90deg,#b98d5f 0 4px,#ebc594 4px 7px); }
+.product-art.cloth span { background: repeating-linear-gradient(45deg,#9bb59a 0 6px,#afc3a5 6px 12px); border-radius: 8%; transform: rotate(-13deg); }
+.product-art.laundry span { background: repeating-linear-gradient(45deg,#c78d78 0 2px,#ecc2af 2px 7px); border: .25rem solid #b26d5a; }
+.product-art.box, .product-art.tray, .product-art.basket { background: #dce9d9; }
+.product-art.box span { width: 46%; background: #86a681; border-top: .65rem solid #b6cda2; border-radius: 12%; }
+.product-art.tray span { height: 34%; width: 50%; background: #aa6b3f; border: .48rem solid #ce9760; }
+.product-art.basket span { background: repeating-linear-gradient(0deg,#d2a669 0 5px,#bf9255 5px 9px); border-radius: 12% 12% 25% 25%; }
+.callout { background: var(--ink); color: var(--white); border-radius: var(--radius); padding: var(--space); }
+/* 表單與篩選控制。欄位可換行，錯誤欄位以邊框提示。 */
+.toolbar { margin-bottom: .65rem; }
+input, select { max-width: 100%; min-height: 44px; padding: .45rem .7rem; border: 1px solid #748474; border-radius: .6rem; background: var(--white); color: var(--ink); }
+select { appearance: none; padding-right: 2rem; background-image: linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%); background-position: calc(100% - 15px) 50%,calc(100% - 10px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+form { display: grid; align-content: start; gap: .6rem; }
+form .actions { margin-top: .6rem; }
+[aria-invalid="true"] { border: 2px solid var(--accent); }
+/* 選物指南的閱讀進度及情境樣式。 */
+.reading-track { position: fixed; inset: 0 0 auto; z-index: 4; }
+.reading-track progress { display: block; width: 100%; height: .32rem; appearance: none; border: 0; background: var(--mint); accent-color: var(--accent); }
+.reading-track progress::-webkit-progress-bar { background: var(--mint); }
+.reading-track progress::-webkit-progress-value { background: var(--accent); }
+.reading-track progress::-moz-progress-bar { background: var(--accent); }
+.scene { margin-top: 1rem; scroll-margin-block-start: 5rem; display: grid; gap: 1rem; padding: var(--space); background: #f0e3c5; border-radius: var(--radius); }
+.scene[data-scene="cleaning"] { background: #f4dac6; }
+.scene[data-scene="storage"] { background: var(--mint); }
+.scene .product-art { border-radius: var(--radius); }
+/* 購物清單。窄視窗允許數量與移除按鈕換行。 */
+.cart-list { padding: 0; list-style: none; }
+.cart-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem; padding-block: .8rem; border-top: 1px solid var(--line); }
+#cart-summary { margin-top: 1rem; font-weight: 750; }
+.site-footer { background: var(--ink); color: var(--white); padding: 2rem var(--space); }
+.store-contact { margin-block: .55rem .8rem; font-style: normal; overflow-wrap: anywhere; }
+.site-footer a:hover { color: #ffd49d; }
+.site-footer a:focus-visible, .callout :focus-visible { outline-color: #ffd49d; }
+/* 商品詳情對話框、轉場及操作提示。 */
+dialog { width: min(33rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; color: var(--ink); background: var(--white); }
+dialog[open] { animation: dialog-in var(--motion) ease-out both; }
+dialog::backdrop { background: #132d24ae; }
+dialog .product-art { margin-block: .8rem; border-radius: .75rem; }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(.7rem); } to { opacity: 1; transform: none; } }
+.notice { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; max-width: calc(100% - 2rem); margin: 0; pointer-events: none; }
+.notice:not(:empty) { background: var(--ink); color: white; border-radius: .7rem; padding: .65rem .9rem; box-shadow: 0 4px 20px #0003; }
+/* 平板起改為雙欄。可在此調整格線開始換欄的寬度。 */
+@media (min-width: 40rem) {
+  .hero, .tool-grid, .scene { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scene { align-items: center; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* 寬螢幕用三欄商品格，並完整顯示導覽。 */
+@media (min-width: 64rem) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  nav { width: auto; }
+  .menu-toggle { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] { animation: none; }
+}

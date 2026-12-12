@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<!-- 頁面設定。這裡載入共用樣式與互動程式。 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="阿蚊的生活百貨，探索廚房、清潔及收納用品，依預算整理採買清單。">
+  <title>選物指南｜阿蚊的生活百貨</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <!-- 共用頁首。九頁使用相同的導覽順序，aria-current 標示目前頁面。 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span aria-hidden="true">蚊</span>阿蚊的生活百貨</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>選單<span class="cart-badge" data-cart-count aria-hidden="true" hidden></span></button>
+      <nav id="site-nav" aria-label="主導覽">
+        <a href="index.html">首頁</a>
+        <a href="products.html">全部商品</a>
+        <a href="kitchen.html">廚房餐桌</a>
+        <a href="cleaning.html">清潔洗衣</a>
+        <a href="storage.html">收納整理</a>
+        <a href="guide.html" aria-current="page">選物指南</a>
+        <a href="budget.html">預算配對</a>
+        <a href="cart.html">購物清單<span class="cart-badge" data-cart-count hidden></span></a>
+        <a href="about.html">關於阿蚊</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <!-- 閱讀進度。JavaScript 依捲動位置更新 progress 的值。 -->
+    <div class="reading-track"><progress id="reading-progress" aria-label="閱讀進度" max="100" value="0"></progress>
+    </div>
+    <section class="page-title">
+      <p class="eyebrow">採買前先看</p>
+      <h1>選物指南</h1>
+      <p>挑一個生活情境，看看可以先準備哪些小物。</p>
+    </section>
+    <section class="section">
+      <h2>你想整理哪個日常？</h2>
+      <!-- 情境切換按鈕。data-scene 對應 script.js 的 scenes 資料。 -->
+      <div class="actions" id="scene-controls" role="group" aria-label="生活情境"><button type="button" data-scene="kitchen">日常開伙</button><button type="button" data-scene="cleaning">衣物清潔</button><button type="button" data-scene="storage">小空間</button>
+      </div>
+      <!-- 情境內容區。切換按鈕時更新標題、說明、插畫和商品連結。 -->
+      <article id="scene" class="scene" data-scene="kitchen">
+        <div>
+          <h3 id="scene-title" aria-live="polite">
+          </h3>
+          <p id="scene-copy">
+          </p><a id="scene-link" class="button" href="kitchen.html">查看適合的商品</a>
+        </div>
+        <div id="scene-art" class="product-art" aria-hidden="true"><span></span><img id="scene-photo" class="site-photo" alt="" hidden>
+        </div>
+      </article>
+    </section>
+    <!-- 選物指南正文。可在各篇 article 直接修改教學內容。 -->
+    <section class="section tips">
+      <h2>買之前，做三個小檢查</h2>
+      <article>
+        <h3>量一下實際空間</h3>
+        <p>先量層板與抽屜的內徑，也留一點空間給開門、抽拉和清潔。</p>
+      </article>
+      <article>
+        <h3>從最常遇到的問題開始</h3>
+        <p>如果每天找不到鑰匙，從一個固定的置物點開始。若洗完衣服總找不到襪子，可以先準備洗衣袋。</p>
+      </article>
+      <article>
+        <h3>把候選品列在一起</h3>
+        <p>先查預算配對，再把想比較的商品加入清單，就能看出這次採買的總額。</p><a class="button" href="budget.html">前往預算配對</a>
+      </article>
+    </section>
+    <noscript>
+    <p class="panel">請啟用 JavaScript 以瀏覽商品與使用採買工具。</p></noscript>
+  </main>
+  <!-- 共用頁尾。聯絡資料集中在 script.js 的 storeContact。 -->
+  <footer class="site-footer">
+    <strong>阿蚊的生活百貨</strong>
+    <address class="store-contact">
+      <div>聯絡電話 <span data-store-phone>待補</span></div>
+      <div>門市地址 <span data-store-address>待補</span></div>
+    </address>
+    <p>教學示意網站 · 商品與價格為示意資料</p>
+    <a href="about.html">關於品牌與資料</a>
+  </footer>
+  <p id="notice" class="notice" role="status"></p>
+</body>
+</html>

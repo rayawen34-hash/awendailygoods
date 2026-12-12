@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<!-- 頁面設定。這裡載入共用樣式與互動程式。 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="阿蚊的生活百貨，探索廚房、清潔及收納用品，依預算整理採買清單。">
+  <title>廚房餐桌｜阿蚊的生活百貨</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <!-- 共用頁首。九頁使用相同的導覽順序，aria-current 標示目前頁面。 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span aria-hidden="true">蚊</span>阿蚊的生活百貨</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>選單<span class="cart-badge" data-cart-count aria-hidden="true" hidden></span></button>
+      <nav id="site-nav" aria-label="主導覽">
+        <a href="index.html">首頁</a>
+        <a href="products.html">全部商品</a>
+        <a href="kitchen.html" aria-current="page">廚房餐桌</a>
+        <a href="cleaning.html">清潔洗衣</a>
+        <a href="storage.html">收納整理</a>
+        <a href="guide.html">選物指南</a>
+        <a href="budget.html">預算配對</a>
+        <a href="cart.html">購物清單<span class="cart-badge" data-cart-count hidden></span></a>
+        <a href="about.html">關於阿蚊</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <!-- 分類標題與說明。可直接修改這裡的文案。 -->
+    <section class="page-title">
+      <p class="eyebrow"><a href="products.html">全部商品</a> / 廚房餐桌</p>
+      <h1>廚房餐桌</h1>
+      <p>從備料、下廚到端上桌，從最常用的那件開始挑。</p>
+    </section>
+    <!-- 商品清單。data-category 決定要從 script.js 的商品資料顯示哪一類。 -->
+    <section class="section">
+      <div class="toolbar">
+        <label for="sort">排序</label>
+        <select id="sort"><option value="default">推薦順序</option><option value="asc">價格由低到高</option><option value="desc">價格由高到低</option>
+        </select>
+      </div>
+      <p id="product-count" role="status">
+      </p>
+      <div id="product-list" class="grid" data-category="kitchen">
+      </div>
+    </section>
+    <noscript>
+    <p class="panel">請啟用 JavaScript 以瀏覽商品與使用採買工具。</p></noscript>
+  </main>
+  <!-- 共用頁尾。聯絡資料集中在 script.js 的 storeContact。 -->
+  <footer class="site-footer">
+    <strong>阿蚊的生活百貨</strong>
+    <address class="store-contact">
+      <div>聯絡電話 <span data-store-phone>待補</span></div>
+      <div>門市地址 <span data-store-address>待補</span></div>
+    </address>
+    <p>教學示意網站 · 商品與價格為示意資料</p>
+    <a href="about.html">關於品牌與資料</a>
+  </footer>
+  <p id="notice" class="notice" role="status"></p>
+</body>
+</html>
